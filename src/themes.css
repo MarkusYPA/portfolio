@@ -91,6 +91,39 @@ html {
   pointer-events: none;
 }
 
+/* Shared QR Code Popover Mechanics */
+.qr-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.qr-toggle-btn {
+  cursor: pointer;
+  justify-content: center;
+}
+
+.qr-popover {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 0.9rem);
+  z-index: 30;
+}
+
+.qr-popover.hidden {
+  display: none;
+}
+
+.qr-image {
+  width: 8rem;
+  height: 8rem;
+  max-width: none;
+  display: block;
+  background-color: #ffffff;
+  padding: 0.5rem;
+}
+
 /* Ambient Motion Keyframes */
 @keyframes orbDriftA {
   0%, 100% {
@@ -305,14 +338,20 @@ html {
   order: 4;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1rem 1.5rem;
 }
 
 @media (min-width: 768px) {
   [data-theme="classic"] .hero-socials {
     justify-content: flex-start;
   }
+}
+
+[data-theme="classic"] .qr-image {
+  border-radius: 0.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 
 [data-theme="classic"] .social-btn {
@@ -787,6 +826,7 @@ html {
   order: 4;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.85rem;
 }
 
@@ -807,21 +847,31 @@ html {
   transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
-[data-theme="indigo"] .social-btn:first-child {
+[data-theme="indigo"] .qr-toggle-btn {
+  padding: 0.65rem 0.9rem;
+}
+
+[data-theme="indigo"] a.social-btn:first-of-type {
   background-color: #c8ff2e;
   border-color: #c8ff2e;
   color: #080d1d;
 }
 
-[data-theme="indigo"] .social-btn:first-child:hover {
+[data-theme="indigo"] a.social-btn:first-of-type:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(200, 255, 46, 0.25);
 }
 
-[data-theme="indigo"] .social-btn:not(:first-child):hover {
+[data-theme="indigo"] .qr-toggle-btn:hover,
+[data-theme="indigo"] a.social-btn:not(:first-of-type):hover {
   border-color: #c8ff2e;
   color: #c8ff2e;
   transform: translateY(-2px);
+}
+
+[data-theme="indigo"] .qr-image {
+  border: 2px solid #c8ff2e;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
 }
 
 [data-theme="indigo"] .hero-media {
@@ -1372,6 +1422,7 @@ html {
   order: 4;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.9rem;
 }
 
@@ -1393,17 +1444,26 @@ html {
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-[data-theme="paper"] .social-btn:first-child {
+[data-theme="paper"] .qr-toggle-btn {
+  padding: 0.6rem 0.9rem;
+}
+
+[data-theme="paper"] a.social-btn:first-of-type {
   background-color: #e03c1f;
   color: #ffffff;
 }
 
-[data-theme="paper"] .social-btn:nth-child(2):hover {
+[data-theme="paper"] .qr-toggle-btn:hover {
+  background-color: #0d0d0d;
+  color: #ffffff;
+}
+
+[data-theme="paper"] a.social-btn:nth-of-type(2):hover {
   background-color: #1d4ed8;
   color: #ffffff;
 }
 
-[data-theme="paper"] .social-btn:nth-child(3):hover {
+[data-theme="paper"] a.social-btn:nth-of-type(3):hover {
   background-color: #eab308;
   color: #0d0d0d;
 }
@@ -1411,6 +1471,11 @@ html {
 [data-theme="paper"] .social-btn:hover {
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 #0d0d0d;
+}
+
+[data-theme="paper"] .qr-image {
+  border: 2px solid #0d0d0d;
+  box-shadow: 5px 5px 0 #0d0d0d;
 }
 
 [data-theme="paper"] .hero-media {

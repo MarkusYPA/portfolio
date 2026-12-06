@@ -1,4 +1,5 @@
 /*! tailwindcss v4.1.17 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
   :root, :host {
@@ -6,6 +7,42 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-yellow-500: oklch(79.5% 0.184 86.047);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-neutral-800: oklch(26.9% 0 0);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-lg: 32rem;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-5xl: 3rem;
+    --text-5xl--line-height: 1;
+    --text-6xl: 3.75rem;
+    --text-6xl--line-height: 1;
+    --font-weight-light: 300;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-tight: -0.025em;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --blur-3xl: 64px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
   }
@@ -189,6 +226,9 @@
   .min-h-screen {
     min-height: 100vh;
   }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
   .resize {
     resize: both;
   }
@@ -264,6 +304,33 @@ html {
   position: absolute;
   right: 0.625rem;
   pointer-events: none;
+}
+.qr-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.qr-toggle-btn {
+  cursor: pointer;
+  justify-content: center;
+}
+.qr-popover {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 0.9rem);
+  z-index: 30;
+}
+.qr-popover.hidden {
+  display: none;
+}
+.qr-image {
+  width: 8rem;
+  height: 8rem;
+  max-width: none;
+  display: block;
+  background-color: #ffffff;
+  padding: 0.5rem;
 }
 @keyframes orbDriftA {
   0%, 100% {
@@ -433,13 +500,18 @@ html {
   order: 4;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1rem 1.5rem;
 }
 @media (min-width: 768px) {
   [data-theme="classic"] .hero-socials {
     justify-content: flex-start;
   }
+}
+[data-theme="classic"] .qr-image {
+  border-radius: 0.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 [data-theme="classic"] .social-btn {
   display: inline-flex;
@@ -833,6 +905,7 @@ html {
   order: 4;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.85rem;
 }
 [data-theme="indigo"] .social-btn {
@@ -851,19 +924,26 @@ html {
   background-color: rgba(16, 24, 51, 0.7);
   transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
-[data-theme="indigo"] .social-btn:first-child {
+[data-theme="indigo"] .qr-toggle-btn {
+  padding: 0.65rem 0.9rem;
+}
+[data-theme="indigo"] a.social-btn:first-of-type {
   background-color: #c8ff2e;
   border-color: #c8ff2e;
   color: #080d1d;
 }
-[data-theme="indigo"] .social-btn:first-child:hover {
+[data-theme="indigo"] a.social-btn:first-of-type:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(200, 255, 46, 0.25);
 }
-[data-theme="indigo"] .social-btn:not(:first-child):hover {
+[data-theme="indigo"] .qr-toggle-btn:hover, [data-theme="indigo"] a.social-btn:not(:first-of-type):hover {
   border-color: #c8ff2e;
   color: #c8ff2e;
   transform: translateY(-2px);
+}
+[data-theme="indigo"] .qr-image {
+  border: 2px solid #c8ff2e;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
 }
 [data-theme="indigo"] .hero-media {
   display: flex;
@@ -1325,6 +1405,7 @@ html {
   order: 4;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.9rem;
 }
 [data-theme="paper"] .social-btn {
@@ -1344,21 +1425,32 @@ html {
   box-shadow: 4px 4px 0 #0d0d0d;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
-[data-theme="paper"] .social-btn:first-child {
+[data-theme="paper"] .qr-toggle-btn {
+  padding: 0.6rem 0.9rem;
+}
+[data-theme="paper"] a.social-btn:first-of-type {
   background-color: #e03c1f;
   color: #ffffff;
 }
-[data-theme="paper"] .social-btn:nth-child(2):hover {
+[data-theme="paper"] .qr-toggle-btn:hover {
+  background-color: #0d0d0d;
+  color: #ffffff;
+}
+[data-theme="paper"] a.social-btn:nth-of-type(2):hover {
   background-color: #1d4ed8;
   color: #ffffff;
 }
-[data-theme="paper"] .social-btn:nth-child(3):hover {
+[data-theme="paper"] a.social-btn:nth-of-type(3):hover {
   background-color: #eab308;
   color: #0d0d0d;
 }
 [data-theme="paper"] .social-btn:hover {
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 #0d0d0d;
+}
+[data-theme="paper"] .qr-image {
+  border: 2px solid #0d0d0d;
+  box-shadow: 5px 5px 0 #0d0d0d;
 }
 [data-theme="paper"] .hero-media {
   display: flex;
@@ -1645,4 +1737,40 @@ html {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+    }
+  }
 }

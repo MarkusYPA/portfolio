@@ -56,6 +56,33 @@ document.addEventListener('DOMContentLoaded', () => {
     profilePic.src = profile.picture || '';
     profilePic.alt = profile.name ? `${profile.name} portrait` : 'Profile';
 
+    // QR Code Popover Toggle
+    const qrBtn = document.getElementById('qr-toggle-btn');
+    const qrContainer = document.getElementById('qr-container');
+    if (qrBtn && qrContainer) {
+        const setQrOpen = (open) => {
+            qrContainer.classList.toggle('hidden', !open);
+            qrBtn.setAttribute('aria-expanded', String(open));
+        };
+
+        qrBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setQrOpen(qrContainer.classList.contains('hidden'));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!qrContainer.classList.contains('hidden') && !qrContainer.contains(e.target) && e.target !== qrBtn) {
+                setQrOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !qrContainer.classList.contains('hidden')) {
+                setQrOpen(false);
+            }
+        });
+    }
+
     // Social Links
     const socialContainer = document.getElementById('social-links');
     if (profile.email) {

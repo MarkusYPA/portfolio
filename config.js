@@ -16,15 +16,15 @@ window.portfolioConfig = {
   ],
   side_projects_title: {
     title: "Side Projects",
-    description: "Stuff that I've been up to on the side",
+    description: "Things that I've done on the side for different reasons",
   },
   commercial_projects_title: {
-    title: "Commercial Projects",
-    description: "Projects with a commercial dimension",
+    title: "Independent Projects",
+    description: "Projects done outside studies that I got paid for",
   },
   school_projects_title: {
     title: "School Projects",
-    description: "These are student projects in the 01 Edu curriculum, done at grit:lab on the Åland Islands. Most are have been done in groups of 1-6 people in 1-4 weeks.",
+    description: "Student projects in the 01 Edu curriculum, done at grit:lab on the Åland Islands. Most are have been done in groups of 1-6 people in 1-4 weeks.",
   },
   side_projects: [
     {
@@ -54,6 +54,13 @@ window.portfolioConfig = {
       image: "assets/portfolio.png"
 
     }
+    /*     {
+          title: "Todos app on AWS",
+          description: "Containerized Java Spring Boot and Vue, provisioned to AWS with Terraform. Using ECS Fargate for scaling and RDS for Postgres, accessed via an Application Load Balancer (ALB).",
+          link: "http://java-todos-alb-393964128.eu-north-1.elb.amazonaws.com/",
+          image: "assets/todos.png"
+    
+        } */
   ],
   commercial_projects: [
     {
@@ -70,6 +77,18 @@ window.portfolioConfig = {
     }
   ],
   school_projects: [
+    {
+      title: "Code Keeper",
+      description: "CI and CD pipelines to deploy a microservices app to AWS through GitLab, using Ansible, Terraform and Docker.",
+      link: "https://github.com/MarkusYPA/code-keeper-infrastructure",
+      image: "assets/codekeeper.png"
+    },
+    {
+      title: "Orchestrator",
+      description: "Microservices app running locally in Kubernetes, using YAML manifests, K3s and Vagrant.",
+      link: "https://github.com/MarkusYPA/orchestrator",
+      image: "assets/orchestrator.png"
+    },
     {
       title: "Multiplayer FPS",
       description: "Rust server and client running a self written raycaster game engine.",
@@ -139,8 +158,8 @@ window.portfolioConfig = {
     /* {
       title: "",
       description: ".",
-      link: "https://github.com/MarkusYPA/",
-      image: "assets/.png"
+      link: "https://github.com/MarkusYPA/...",
+      image: "assets/X.png"
     } */
   ]
 };
