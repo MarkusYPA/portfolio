@@ -1,8 +1,8 @@
 window.portfolioConfig = {
   profile: {
     name: "Markus Amberla",
-    tagline: "Aspiring Full Stack Developer | Student at grit:lab",
-    description: "I’m studying coding at grit:lab on Åland. It's a two year practice centered education. We've done six months of Go, six months of JavaScript and six months of projects in Rust. I'm spending the fourth and last quarter specializing in cloud DevOps. I've tinkered with PCs since the mid 90s, dabbling in coding at times and am now turning my passion into a professionally applicable form.",
+    tagline: "Full Stack Developer",
+    description: "I studied coding and have now started working in IT on the Åland Islands. I attended grit:lab and from 2024 to 2026. It's a two year practice centered education. We did six months of Go, six months of JavaScript and six months of projects in Rust. I spent the fourth and last quarter specializing in cloud DevOps. I've tinkered with PCs since the mid 90s, dabbling in coding at times and am now turning my passion into a professionally applicable form.",
     picture: "assets/profile.jpg",
     email: "markus.amberla@gmail.com",
     social: {
