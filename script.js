@@ -5,41 +5,66 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    // --- Theme Colors ---
-    //  Colors object not used due to compatibility with Tailwind CLI
-    //  so find and replace to change theme colors
-    /*  
-        primary: "amber",
-        background: "neutral-800",
-        text: "gray-100",
-    */
+    // --- Style Switcher ---
+    const LEGACY_STYLES = { 'sharp-dark': 'indigo', 'carbon': 'indigo', 'bold-showcase': 'indigo', 'swiss-light': 'paper' };
+    const VALID_STYLES = ['indigo', 'paper', 'classic'];
+    const STORAGE_KEY = 'portfolio-style';
+    const switcher = document.getElementById('style-switcher');
+    const root = document.documentElement;
 
-    document.body.className = `bg-neutral-800 text-gray-100 antialiased transition-colors duration-300`;
+    const resolveTheme = (theme) => {
+        const mapped = LEGACY_STYLES[theme] || theme;
+        return VALID_STYLES.includes(mapped) ? mapped : 'indigo';
+    };
+
+    const getActiveTheme = () => resolveTheme(root.getAttribute('data-theme') || 'indigo');
+
+    const applyTheme = (theme) => {
+        const resolved = resolveTheme(theme);
+        root.setAttribute('data-theme', resolved);
+        if (switcher && switcher.value !== resolved) {
+            switcher.value = resolved;
+        }
+        try {
+            localStorage.setItem(STORAGE_KEY, resolved);
+        } catch (e) {
+            // Ignore storage errors (e.g. private browsing)
+        }
+        scheduleParallaxUpdate();
+    };
+
+    const currentTheme = getActiveTheme();
+    if (switcher) {
+        switcher.value = currentTheme;
+        switcher.addEventListener('change', (e) => {
+            applyTheme(e.target.value);
+        });
+    }
 
     // --- Profile Section ---
     const profile = config.profile || {};
-    document.getElementById('profile-name').textContent = profile.name;
-    document.getElementById('profile-tagline').textContent = profile.tagline;
-    document.getElementById('profile-tagline').className += ` text-amber-400`;
-    document.getElementById('profile-description').textContent = profile.description;
+    const topbarBrand = document.getElementById('topbar-brand');
+    if (topbarBrand) {
+        topbarBrand.textContent = profile.name || '';
+    }
+
+    document.getElementById('profile-name').textContent = profile.name || '';
+    document.getElementById('profile-tagline').textContent = profile.tagline || '';
+    document.getElementById('profile-description').textContent = profile.description || '';
 
     const profilePic = document.getElementById('profile-picture');
-    profilePic.src = profile.picture;
-    profilePic.className += ` border-amber-500`;
-
-    const profileGlow = document.getElementById('profile-glow');
-    if (profileGlow) {
-        profileGlow.classList.add(`bg-amber-500`);
-    }
+    profilePic.src = profile.picture || '';
+    profilePic.alt = profile.name ? `${profile.name} portrait` : 'Profile';
 
     // Social Links
     const socialContainer = document.getElementById('social-links');
     if (profile.email) {
         const link = document.createElement('a');
-        link.href = "mailto:" + profile.email;
+        link.href = 'mailto:' + profile.email;
         link.target = '_blank';
-        link.className = `px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg bg-amber-600 text-white`;
-        link.textContent = "Email";
+        link.rel = 'noopener noreferrer';
+        link.className = 'social-btn';
+        link.textContent = 'Email';
         socialContainer.appendChild(link);
     }
     if (profile.social) {
@@ -47,7 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const link = document.createElement('a');
             link.href = url;
             link.target = '_blank';
-            link.className = `px-6 py-3 rounded-lg font-medium transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg bg-amber-600 text-white`;
+            link.rel = 'noopener noreferrer';
+            link.className = 'social-btn';
             link.textContent = platform.charAt(0).toUpperCase() + platform.slice(1);
             socialContainer.appendChild(link);
         });
@@ -55,50 +81,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Skills Section ---
     const skillsContainer = document.getElementById('skills-list');
-    (config.skills || []).forEach(skill => {
+    (config.skills || []).forEach((skill) => {
         const badge = document.createElement('span');
-        badge.className = `px-4 py-2 rounded-full text-sm font-semibold glass-card hover:bg-white hover:bg-opacity-10 transition-colors cursor-default`;
+        badge.className = 'skill-badge';
         badge.textContent = skill;
         skillsContainer.appendChild(badge);
     });
-    // --- Projects Sections (generic renderer) ---
+
+    // --- Projects Sections (generic renderer driven by config.js) ---
+    const projectMediaNodes = [];
+
     const createProjectCard = (project) => {
-        const card = document.createElement('div');
-        card.className = `glass-card rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 flex flex-col`;
+        const card = document.createElement('article');
+        card.className = 'project-card';
+
+        const media = document.createElement('div');
+        media.className = 'project-media';
 
         const img = document.createElement('img');
         img.src = project.image || 'https://via.placeholder.com/600x400';
         img.alt = project.title || '';
-        img.className = 'w-full h-48 object-cover';
+        img.loading = 'lazy';
+        img.className = 'project-image';
+        media.appendChild(img);
+        projectMediaNodes.push(media);
 
         const content = document.createElement('div');
-        content.className = 'p-6 flex-grow flex flex-col';
+        content.className = 'project-body';
 
         const title = document.createElement('h3');
-        title.className = `text-xl font-bold mb-2 text-amber-400`;
+        title.className = 'project-title';
         title.textContent = project.title || '';
 
         const desc = document.createElement('p');
-        desc.className = 'text-sm opacity-80 mb-6 flex-grow leading-relaxed';
+        desc.className = 'project-desc';
         desc.textContent = project.description || '';
-
-        let link = null;
-        if (project.link) {
-            link = document.createElement('a');
-            link.href = project.link || '#';
-            if (project.link) link.target = '_blank';
-            link.className = 'inline-flex items-center text-sm font-semibold hover:underline mt-auto';
-            link.innerHTML = `View Project <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>`;
-        }
 
         content.appendChild(title);
         content.appendChild(desc);
 
-        if (link) {
+        if (project.link) {
+            const link = document.createElement('a');
+            link.href = project.link;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'project-link';
+            link.innerHTML = `<span>View Project</span><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>`;
             content.appendChild(link);
         }
 
-        card.appendChild(img);
+        card.appendChild(media);
         card.appendChild(content);
         return card;
     };
@@ -116,15 +148,54 @@ document.addEventListener('DOMContentLoaded', () => {
         const container = document.getElementById(`${sectionHyphen}-grid`);
         if (!container) return;
 
-        (config[key] || []).forEach(project => {
+        (config[key] || []).forEach((project) => {
             container.appendChild(createProjectCard(project));
         });
     };
 
     // Render all project sections declared in config
-    ['school-projects', 'side-projects', 'commercial-projects'].forEach(renderProjects);
+    ['commercial-projects', 'school-projects', 'side-projects'].forEach(renderProjects);
+
+    // --- Lightweight Scroll Parallax & Reactive Background ---
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let parallaxRaf = 0;
+
+    function updateParallax() {
+        parallaxRaf = 0;
+        if (reducedMotion) return;
+
+        const theme = getActiveTheme();
+        if (theme === 'classic') return;
+
+        root.style.setProperty('--scroll-y', String(window.scrollY || 0));
+
+        if (theme === 'indigo') {
+            const vh = window.innerHeight || 800;
+            const halfVh = vh * 0.5;
+            for (let i = 0; i < projectMediaNodes.length; i++) {
+                const media = projectMediaNodes[i];
+                const rect = media.getBoundingClientRect();
+                if (rect.bottom < -120 || rect.top > vh + 120) continue;
+                const center = rect.top + rect.height * 0.5;
+                const progress = Math.max(-1, Math.min(1, (center - halfVh) / vh));
+                const shift = (progress * -14).toFixed(2);
+                media.style.setProperty('--media-shift', `${shift}px`);
+            }
+        }
+    }
+
+    function scheduleParallaxUpdate() {
+        if (reducedMotion || parallaxRaf) return;
+        parallaxRaf = window.requestAnimationFrame(updateParallax);
+    }
+
+    if (!reducedMotion) {
+        window.addEventListener('scroll', scheduleParallaxUpdate, { passive: true });
+        window.addEventListener('resize', scheduleParallaxUpdate, { passive: true });
+        scheduleParallaxUpdate();
+    }
 
     // --- Footer ---
     document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('footer-name').textContent = profile.name;
+    document.getElementById('footer-name').textContent = profile.name || '';
 });

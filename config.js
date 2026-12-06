@@ -28,6 +28,12 @@ window.portfolioConfig = {
   },
   side_projects: [
     {
+      title: "Goro Sumo",
+      description: "A top-down 2D physics sumo game for mouse and touch featuring practice, CPU, and real-time online 2P multiplayer modes. Built with TypeScript, HTML5 Canvas, and Hono on Cloudflare Workers, D1, and Durable Objects.",
+      link: "https://goro-sumo.kampela.workers.dev/",
+      image: "assets/sumo-superdash.png"
+    },
+    {
       title: "Kaleidoscope",
       description: "Full page kaleidoscope view with adjustments and randomizations.",
       link: "https://markusypa.github.io/kaleidoscope/",
